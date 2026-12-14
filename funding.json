@@ -97,6 +97,20 @@
       },
       "licenses": ["spdx:MIT"],
       "tags": ["security", "secrets-management", "ssh", "encryption", "self-hosted", "homelab", "go", "react"]
+    },
+    {
+      "guid": "ebenezer",
+      "name": "Ebenezer",
+      "description": "Ebenezer is a self-hosted ledger for everything you own: shares, mutual funds, bonds, gold, deposits, savings, loans, property and any custom asset class you define. Built for Indian investors, it prices holdings each evening from the free public files published by BSE, NSE and AMFI, so it needs no broker account, API key or paid data feed. It works out a wealth XIRR across every dated rupee invested and compares it against the same money put into a chosen index and against inflation. It imports spreadsheets and CAS statements from CAMS, KFintech, NSDL and CDSL entirely in the browser, sends a morning email report, and uses a model of your choice to answer questions about your own ledger and sort the news about your holdings.",
+      "webpageUrl": {
+        "url": "https://ebenezer.dimwit.me"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/dimwitlabs/ebenezer",
+        "wellKnown": "https://github.com/dimwitlabs/ebenezer/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["personal-finance", "portfolio-tracker", "investing", "net-worth", "india", "self-hosted", "go", "react"]
     }
   ],
   "funding": {
@@ -176,10 +190,20 @@
         "channels": ["github-sponsors", "bank-transfer"]
       },
       {
+        "guid": "ebenezer-monthly",
+        "status": "active",
+        "name": "Support Ebenezer",
+        "description": "Monthly support for Ebenezer development to keep your ledger private, free of data bills and honest about your returns.",
+        "amount": 1000,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["github-sponsors", "bank-transfer"]
+      },
+      {
         "guid": "general-monthly",
         "status": "active",
         "name": "General monthly support",
-        "description": "Monthly support for all current and upcoming Dimwit projects to sustain ongoing development and maintenance across Ode, Prosaic, AI-DECLARATION.md, Parcourse, OYOBYOK, and Tuck.",
+        "description": "Monthly support for all current and upcoming Dimwit projects to sustain ongoing development and maintenance across Ode, Prosaic, AI-DECLARATION.md, Parcourse, OYOBYOK, Tuck, and Ebenezer.",
         "amount": 10000,
         "currency": "USD",
         "frequency": "monthly",
