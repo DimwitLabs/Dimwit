@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
   <link rel="funding" type="application/json" href="https://dimwit.me/funding.json">
+
+  <script>if (localStorage.alive) document.documentElement.classList.add('alive');</script>
 </head>
 <body>
   <main>
@@ -55,6 +57,27 @@
       <p class="premise-note">
         I will always be my first user.
       </p>
+    <div class="lab">
+        <svg viewBox="0 0 440 340" aria-hidden="true">
+          <path d="M8 318H432"/>
+          <path d="M26 214H98V228H26Z"/><path d="M42 214L30 78M82 214L96 78"/>
+          <path class="b-arc" d="M40 192L50 184L58 196L66 184L74 196L84 190"/><path class="b-arc a2" d="M37 152L48 143L58 158L68 143L78 157L88 150"/><path class="b-arc a3" d="M33 108L46 98L58 114L70 98L82 113L93 104"/>
+          <path d="M62 228V318"/>
+          <circle cx="150" cy="112" r="36" class="paper"/><path d="M124 112H130M170 112H176M150 86V92M132 94L136 98M168 94L164 98"/><line class="b-needle" x1="150" y1="112" x2="150" y2="88"/><path d="M150 148V318"/>
+          <path d="M159 272H209M159 262V318M209 262V318"/><path class="paper" d="M165.5 250V296a4.5 4.5 0 0 0 9 0V250M163 250H177"/><path class="fill" d="M165.5 284V296a4.5 4.5 0 0 0 9 0V284Z"/><circle class="b-bubble" cx="170" cy="242" r="4"/><path class="paper" d="M179.5 250V296a4.5 4.5 0 0 0 9 0V250M177 250H191"/><path class="fill" d="M179.5 284V296a4.5 4.5 0 0 0 9 0V284Z"/><circle class="b-bubble" cx="184" cy="242" r="4"/><path class="paper" d="M193.5 250V296a4.5 4.5 0 0 0 9 0V250M191 250H205"/><path class="fill" d="M193.5 284V296a4.5 4.5 0 0 0 9 0V284Z"/><circle class="b-bubble" cx="198" cy="242" r="4"/>
+          <path class="fill" d="M233 282H301L313 306C317 316 311 318 303 318H231C223 318 217 316 221 306Z"/>
+          <path d="M252 196V238L221 306C217 316 223 318 231 318H303C311 318 317 316 313 306L282 238V196M245 196H289"/>
+          <circle class="b-bubble" cx="260" cy="272" r="4"/><circle class="b-bubble" cx="275" cy="262" r="4"/><circle class="b-bubble" cx="267" cy="246" r="4"/>
+          <path class="b-wire" d="M267 188C267 140 300 134 305 164C310 196 348 216 363 178"/>
+          <circle class="b-glow" cx="372" cy="76" r="50"/>
+          <image href="svg/icons/bulb.svg" x="318" y="14" width="112" height="155" transform="rotate(8 374 92)"/>
+          <path class="b-zap" d="M312 26L296 46H308L294 66"/><path class="b-zap" d="M436 96L424 114H434L424 132"/><path class="b-zap" d="M330 -2L326 14"/>
+        </svg>
+        <span class="sign" aria-hidden="true"><svg viewBox="0 0 40 36"><path d="M16 2C24 10 26 20 22 32M22 32L13 24M22 32L31 25"/></svg><b class="a">do not pull</b><b class="b">too late</b></span>
+        <button id="alive" type="button" aria-pressed="false" aria-label="Throw the switch">
+          <svg viewBox="0 0 84 100" aria-hidden="true"><path d="M6 88H78V97H6Z"/><path d="M58 88V72M52 72H64"/><g class="arm"><line x1="20" y1="84" x2="62" y2="40"/><circle class="fill" cx="64" cy="38" r="9"/></g><circle class="fill" cx="20" cy="84" r="5"/></svg>
+        </button>
+      </div>
     </header>
 
     <img src="svg/divider.svg" class="doodle-divider" alt="">
@@ -70,7 +93,7 @@
         <article class="project card-layout">
           <div class="card-info">
             <div class="project-header icon-first">
-              <img src="svg/icons/pencil.svg" class="framework-icon rotate-12" alt="">
+              <img src="svg/projects/ode.svg" class="framework-icon" alt="">
               <h3 class="project-title">Ode</h3>
             </div>
             <div class="project-tags">
@@ -84,6 +107,7 @@
               <a href="https://github.com/deepanshkhurana/ode" class="project-link" target="_blank" rel="noopener">GitHub →</a>
               <a href="https://www.producthunt.com/products/ode-6" class="project-link" target="_blank" rel="noopener">Product Hunt →</a>
             </div>
+          <img src="svg/icons/pencil.svg" class="filler" alt="">
           </div>
           <p class="project-desc">For writers who want to publish on an aesthetically pleasing website, ignoring the bells and whistles of the modern internet <span class="note-inline">(vibes, am I right?)</span>. Opinionated, minimal, and guided by an <a href="https://ode.dimwit.me/ethos.html" target="_blank" rel="noopener">Ethos</a> that prioritizes the relationship between the reader and the writer over metrics and engagement.</p>
         </article>
@@ -92,7 +116,7 @@
           <div class="card-info">
             <div class="project-header icon-last">
               <h3 class="project-title">Prosaic</h3>
-              <img src="svg/icons/bookmark.svg" class="framework-icon rotate-n8" alt="">
+              <img src="svg/projects/prosaic.svg" class="framework-icon" alt="">
             </div>
             <div class="project-tags">
               <span class="tag tag-free">free</span>
@@ -105,6 +129,7 @@
               <a href="https://github.com/deepanshkhurana/Prosaic" class="project-link" target="_blank" rel="noopener">GitHub →</a>
               <a href="https://www.producthunt.com/products/prosaic" class="project-link" target="_blank" rel="noopener">Product Hunt →</a>
             </div>
+          <img src="svg/icons/bookmark.svg" class="filler" alt="">
           </div>
           <p class="project-desc">A minimalist writing environment for writers who want to focus on their craft, not their tools. TUI markdown editor with live outline, focus mode, daily metrics. Git-ready. No AI, no accounts, no cloud, no telemetry. Just you and your words. <span class="note-inline">(All alone.)</span></p>
         </article>
@@ -113,7 +138,7 @@
           <div class="card-info">
             <div class="project-header icon-last">
               <h3 class="project-title">AI-DECLARATION.md</h3>
-              <img src="svg/icons/shield.svg" class="framework-icon rotate-n8" alt="">
+              <img src="svg/projects/aideclarationmd.svg" class="framework-icon" alt="">
             </div>
             <div class="project-tags">
               <span class="tag tag-free">free</span>
@@ -126,15 +151,16 @@
               <a href="https://github.com/DimwitLabs/AI-DECLARATION.md" class="project-link" target="_blank" rel="noopener">GitHub →</a>
               <a href="https://www.producthunt.com/products/candor-md" class="project-link" target="_blank" rel="noopener">Product Hunt →</a>
             </div>
+          <img src="svg/icons/shield.svg" class="filler" alt="">
           </div>
-          <p class="project-desc">Drop a <code>AI-DECLARATION.md</code> <span class="note-inline">(previously CANDOR.md)</span> in your repo and declare exactly how much AI had a hand in building it. <span class="note-inline">(Because pretending you wrote it all yourself is so 2023.)</span> An open standard for AI-usage transparency: six levels, six processes, one honest file. Go granular or global. Up to you.</p>
+          <p class="project-desc">Drop a <code>AI-DECLARATION.md</code> <span class="note-inline">(previously <s>CANDOR.md</s>)</span> in your repo and declare exactly how much AI had a hand in building it. <span class="note-inline">(Because pretending you wrote it all yourself is so 2023.)</span> An open standard for AI-usage transparency: six levels, six processes, one honest file. Go granular or global. Up to you.</p>
         </article>
 
         <article class="project card-layout">
           <div class="card-info">
             <div class="project-header icon-last">
               <h3 class="project-title">Parcourse</h3>
-              <img src="svg/icons/rocket.svg" class="framework-icon rotate-8" alt="">
+              <img src="svg/projects/parcourse.svg" class="framework-icon" alt="">
             </div>
             <div class="project-tags">
               <span class="tag tag-free">free</span>
@@ -148,6 +174,7 @@
               <a href="https://github.com/DimwitLabs/Parcourse" class="project-link" target="_blank" rel="noopener">GitHub →</a>
               <a href="https://www.producthunt.com/products/parcourse" class="project-link" target="_blank" rel="noopener">Product Hunt →</a>
             </div>
+          <img src="svg/icons/rocket.svg" class="filler" alt="">
           </div>
           <p class="project-desc">Transforms YouTube videos into structured learning experiences. Paste a URL, get generated sections, summaries, and quiz questions with instant feedback. <span class="note-inline">(Yes, it grades you.)</span> Builds a personal knowledge graph across topics. No excuses not to learn something new.</p>
         </article>
@@ -155,7 +182,7 @@
         <article class="project card-layout">
           <div class="card-info">
             <div class="project-header icon-first">
-              <img src="svg/icons/puzzle.svg" class="framework-icon rotate-n12" alt="">
+              <img src="svg/projects/oyobyok.svg" class="framework-icon" alt="">
               <h3 class="project-title">OYOBYOK</h3>
             </div>
             <div class="project-tags">
@@ -168,6 +195,7 @@
               <a href="https://oyobyok.dimwit.me" class="project-link" target="_blank" rel="noopener">Docs →</a>
               <a href="https://github.com/DimwitLabs/OYOBYOK" class="project-link" target="_blank" rel="noopener">GitHub →</a>
             </div>
+          <img src="svg/icons/puzzle.svg" class="filler" alt="">
           </div>
           <p class="project-desc">Own Your Own Bring Your Own Keyboard. <span class="note-inline">(I know, I know, too much?)</span> Alternative firmware for the BYOK writing device, written entirely in C. Replaces the cloud with a Git repo over SSH or an SFTP box in your house. Also, splash screens and better LED indicators because why not? <span class="note-inline">(Not affiliated with BYOK. Flashing is your call.)</span></p>
         </article>
@@ -176,7 +204,7 @@
           <div class="card-info">
             <div class="project-header icon-last">
               <h3 class="project-title">Tuck</h3>
-              <img src="svg/icons/shield.svg" class="framework-icon rotate-10" alt="">
+              <img src="svg/projects/tuck.svg" class="framework-icon" alt="">
             </div>
             <div class="project-tags">
               <span class="tag tag-free">free</span>
@@ -190,6 +218,7 @@
               <a href="https://docs.tuck.dimwit.me" class="project-link" target="_blank" rel="noopener">Docs →</a>
               <a href="https://github.com/DimwitLabs/Tuck" class="project-link" target="_blank" rel="noopener">GitHub →</a>
             </div>
+          <img src="svg/icons/shield.svg" class="filler" alt="">
           </div>
           <p class="project-desc">All your secrets, tucked in. A small, self-hosted vault for SSH keys, hosts and files, where one download sets up <code>~/.ssh</code> on any machine. Everything is encrypted in your browser before it is saved, so the server only ever holds ciphertext. You unlock it with a password and three questions you wrote yourself. <span class="note-inline">(There's no recovery. That's rather the point.)</span></p>
         </article>
@@ -197,7 +226,7 @@
         <article class="project card-layout">
           <div class="card-info">
             <div class="project-header icon-first">
-              <img src="svg/icons/egg.svg" class="framework-icon rotate-n8" alt="">
+              <img src="svg/projects/ebenezer.svg" class="framework-icon" alt="">
               <h3 class="project-title">Ebenezer</h3>
             </div>
             <div class="project-tags">
@@ -211,6 +240,7 @@
               <a href="https://ebenezer.dimwit.me" class="project-link" target="_blank" rel="noopener">Website →</a>
               <a href="https://github.com/DimwitLabs/Ebenezer" class="project-link" target="_blank" rel="noopener">GitHub →</a>
             </div>
+          <img src="svg/icons/egg.svg" class="filler" alt="">
           </div>
           <p class="project-desc">A ledger for everything you own, kept on your own server. Shares, funds, gold, deposits, even the chit fund you were talked into. <span class="note-inline">(Bah, humbug!)</span> Every evening it prices what it can from free public data, works out what it has all really earned, and tells you whether you'd have done better leaving it in the Nifty 50. <span class="note-inline">(Usually you would have.)</span></p>
         </article>
@@ -370,5 +400,17 @@
       </nav>
     </footer>
   </main>
+<div id="flash" aria-hidden="true"></div>
+<script>
+  const sw = document.getElementById('alive'), root = document.documentElement;
+  sw.addEventListener('click', () => {
+    const on = root.classList.toggle('alive');
+    sw.setAttribute('aria-pressed', on);
+    on ? localStorage.alive = 1 : localStorage.removeItem('alive');
+    root.classList.remove('flash');
+    if (on) { void root.offsetWidth; root.classList.add('flash'); }
+  });
+  sw.setAttribute('aria-pressed', root.classList.contains('alive'));
+</script>
 </body>
 </html>
