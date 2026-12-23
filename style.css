@@ -919,6 +919,240 @@ footer {
   }
 }
 
+.dimwittery {
+  max-width: 1120px;
+}
+
+.dimwittery p {
+  text-align: left;
+}
+
+.dimwittery-header {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 430px);
+  gap: 2rem;
+  align-items: center;
+  margin: 1.5rem 0 4rem;
+}
+
+.dimwittery-intro {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.dimwittery-intro h1 {
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  line-height: 1.1;
+  margin-bottom: 1.1rem;
+}
+
+.dimwittery-intro img {
+  transform: rotate(-6deg);
+}
+
+.dimwittery-intro .tagline {
+  margin-bottom: 0;
+}
+
+/* click anywhere on a command to copy it */
+.command {
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.command-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink-muted);
+}
+
+.command button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: none;
+  padding: 0.4rem 0 0.4rem 1rem;
+  cursor: pointer;
+}
+
+.command button:hover {
+  text-decoration: underline;
+}
+
+.command code {
+  display: block;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.dimwittery-setup {
+  background: var(--navy);
+  border-radius: 6px;
+  padding: 0.9rem 1.4rem 1.3rem;
+}
+
+.dimwittery-setup .command-head,
+.dimwittery-setup button,
+.dimwittery-setup code {
+  color: #fefefe;
+}
+
+.dimwittery-setup .command-head {
+  font: .68rem var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.dimwittery-setup code {
+  font-size: 13.5px;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--navy);
+  border-radius: 4px 12px 6px 14px;
+  box-shadow: 6px 7px 0 rgba(26,58,110,.13);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.skill-example {
+  height: 11rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2rem 1.2rem 1rem;
+  background: #eef3fa;
+  border-bottom: 1px solid var(--navy);
+  overflow: hidden;
+}
+
+.skill-example pre {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.skill-example code {
+  font: inherit;
+}
+
+.skill-example del {
+  color: var(--ink-muted);
+}
+
+.skill-example p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-light);
+}
+
+.skill-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.2rem;
+}
+
+.skill-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.skill-title img {
+  border-radius: 8px;
+}
+
+.skill-title h3 {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.skill-title .project-link {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.skill-kind .project-link {
+  font-size: inherit;
+  border-bottom-width: 1px;
+}
+
+.skill-title .tag {
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+.skill-kind {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.skill-body > p {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.6;
+  color: var(--ink-light);
+}
+
+.skill-body .command {
+  margin: auto -1.2rem -1.2rem;
+  padding: .75rem 1.2rem 1rem;
+  border-top: 1px solid var(--navy);
+  background: #eef3fa;
+  transition: background-color .15s;
+}
+
+.skill-body .command:hover { background: var(--hl); }
+.skill-body .command-head { font-size: .82rem; font-style: italic; color: var(--ink-light); }
+.skill-body .command button { font-style: normal; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.skill-body .command code { font-size: 12px; color: var(--ink); }
+
+html.alive .skill-example { background: #16274d; border-color: var(--hl); }
+html.alive .skill-body .command { background: #16274d; border-color: var(--hl); }
+html.alive .skill-body .command:hover { background: #1d3866; }
+html.alive main.dimwittery :is(.skill-title, .dimwittery-intro) img { filter: none; outline: 1.5px solid #eef3fb; }
+
+.dimwittery :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .dimwittery-header {
+    grid-template-columns: 1fr;
+    margin-bottom: 3rem;
+  }
+
+  .dimwittery-intro {
+    gap: 1rem;
+  }
+
+  .dimwittery-intro img {
+    width: 72px;
+    height: 72px;
+  }
+}
+
 /* ---- visual refresh ---- */
 :root { --hl: #ffe27a; --line: #d5deea; }
 html { font-size: 19px; }
