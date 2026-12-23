@@ -1121,6 +1121,39 @@ html.alive .note-inline { background-image: linear-gradient(transparent 58%, rgb
 .note-inline s { text-decoration: line-through; text-decoration-thickness: 1.5px; white-space: nowrap; }
 h2 .scribble-note { display: inline-block; transform: rotate(-2deg); }
 
+/* ---- inner pages ---- */
+/* notices pinned to the lab wall: manifesto, pledge, thanks, legal */
+section.manifesto { position: relative; background: var(--paper); border: 1.5px solid var(--navy); border-radius: 4px 12px 6px 14px; padding: 3.2rem 3rem 1rem; box-shadow: 6px 7px 0 rgba(26,58,110,.13); transform: rotate(-0.3deg); }
+section.manifesto::before { content: ""; position: absolute; top: -13px; left: 50%; width: 110px; height: 26px; margin-left: -55px; background: rgba(255,226,122,.8); transform: rotate(-2deg); }
+.manifesto-point + .manifesto-point { border-top: 1px dashed var(--line); padding-top: 2.4rem; }
+.manifesto-point h2 { display: flex; align-items: center; gap: .7rem; font-size: 1.45rem; font-weight: 400; line-height: 1.25; }
+.manifesto-point p, .legal .manifesto-point ul { font-size: 1.02rem; line-height: 1.75; }
+.manifesto-point p.pledge-text { font-size: 1.2rem; line-height: 1.8; }
+.legal-nav { margin: 1.2rem 0 0; }
+.legal-nav a { padding: .25rem .8rem; border: 1.5px solid var(--navy) !important; border-radius: 6px 6px 0 0; background: var(--paper); }
+.legal-nav a[aria-current="page"] { background: var(--hl); }
+.manifesto-footer { margin-top: 1rem; }
+
+/* the logbook */
+.timeline::before { width: 0; background: none; border-left: 3px dashed var(--navy); opacity: .6; }
+.timeline-dot { width: 13px; height: 13px; margin: -2.5px; background: var(--hl); border: 2.5px solid var(--navy); }
+.timeline-dot.milestone { width: 20px; height: 20px; margin: -4px; background: var(--hl); box-shadow: 0 0 0 5px rgba(255,226,122,.5); }
+.timeline-date-label { font-style: normal; padding: 1.2rem 0; }
+.timeline-date-label span { background: var(--navy); color: #fefefe; font: .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .25rem .7rem; border-radius: 3px; }
+.timeline-entry { padding-bottom: 1.5rem; }
+.timeline-project-name { font-size: 1.05rem; }
+.timeline-version { font-size: .85rem; }
+.timeline-summary { font-size: .9rem; }
+
+@media (max-width: 700px) { section.manifesto { padding: 2.6rem 1.3rem .5rem; } }
+html.alive :is(section.manifesto, .skill) { border-color: var(--hl); box-shadow: 0 0 0 1px var(--hl), 0 0 30px rgba(255,226,122,.22); }
+html.alive .legal-nav a { border-color: var(--hl) !important; }
+html.alive .legal-nav a[aria-current="page"] { color: #1a3a6e; }
+html.alive .timeline::before { border-color: var(--hl); }
+
+/* timeline: each release carries its project's sketch icon */
+.timeline-project-icon { width: 30px; height: 30px; flex: none; }
+
 @media print {
   body {
     background: white;

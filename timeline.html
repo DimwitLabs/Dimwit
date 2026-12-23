@@ -24,6 +24,8 @@
   <link rel="canonical" href="https://dimwit.me/timeline">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="svg/favicon.svg" type="image/svg+xml">
+
+  <script>if (localStorage.alive) document.documentElement.classList.add('alive');</script>
 </head>
 <body>
   <main>
@@ -353,7 +355,7 @@
               </div>
               <div class="timeline-content">
                 <div class="timeline-entry-header">
-                  ${isMilestone ? `<img src="${item.icon}" class="timeline-milestone-icon" alt="">` : ''}
+                  ${isMilestone ? `<img src="${item.icon}" class="timeline-milestone-icon" alt="">` : `<img src="svg/projects/${item.slug === 'candor' ? 'aideclarationmd' : item.slug}.svg" class="timeline-project-icon" alt="">`}
                   <span class="timeline-project-name ${projectClass}">${item.project}</span>
                   ${isMilestone ? `<span class="timeline-version">${title}</span>` : `<a href="${escapeHtml(safeUrl(item.url))}" class="timeline-version" target="_blank" rel="noopener">${title}</a>`}
                 </div>
