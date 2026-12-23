@@ -980,6 +980,147 @@ section:has(.blueprint-list) .project-title { background-image: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* ---- the lab ---- */
+:root { --grid: rgba(26,58,110,.11); --grid-fine: rgba(26,58,110,.05); --navy: #1a3a6e; --stripes: repeating-linear-gradient(-45deg, var(--hl) 0 14px, var(--navy) 14px 28px); --mono: ui-monospace, Menlo, Consolas, monospace; }
+
+/* graph paper */
+body {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px), linear-gradient(var(--grid-fine) 1px, transparent 1px), linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+body::before { content: ""; display: block; height: 12px; background: var(--stripes); }
+
+/* the bench */
+header:has(.lab) { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-items: start; }
+header:has(.lab) > * { grid-column: 1; }
+header:has(.lab) > .header-nav { grid-column: 1 / -1; }
+header:has(.lab) > .lab { grid-column: 2; grid-row: 2 / span 4; position: relative; width: 440px; height: 340px; }
+.lab svg { display: block; overflow: visible; }
+.lab svg :is(path, circle, line) { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.lab svg .fill { fill: var(--hl); }
+.lab svg .b-glow { fill: var(--hl); stroke: none; filter: blur(12px); }
+.lab svg .b-arc { stroke: var(--hl); stroke-width: 5; filter: drop-shadow(0 0 3px var(--hl)); opacity: 0; }
+.lab svg .b-zap { fill: var(--hl); stroke-width: 2.5; opacity: 0; }
+.lab svg .b-bubble { fill: var(--hl); stroke-width: 2.5; transform-box: fill-box; opacity: 0; }
+.lab svg .b-needle { stroke-width: 4; transform-origin: 150px 112px; transform: rotate(-35deg); }
+#alive { position: absolute; right: 0; bottom: 19px; width: 84px; padding: 0; border: 0; background: none; cursor: pointer; }
+#alive:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 8px; }
+#alive .arm { transform-origin: 20px 84px; transition: transform .12s ease-in; }
+html.alive #alive .arm { transform: rotate(29deg); }
+#flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
+
+/* it's alive */
+html.alive { --paper: #0c1730; --ink: #eef3fb; --ink-light: #c5d2e8; --ink-muted: #9db0cd; --ink-faint: #536a91; --line: #2c4270; --green: #a8e6bb; --amber: #f6d483; --grid: rgba(150,180,255,.1); --grid-fine: rgba(150,180,255,.045); color-scheme: dark; }
+body { transition: background-color .5s; }
+html.alive img:not(.project .framework-icon), html.alive .lab image { filter: brightness(0) invert(1); }
+html.alive .lab svg .b-glow { filter: blur(22px); transform: scale(1.5); transform-box: fill-box; transform-origin: center; }
+html.alive :is(.project.card-layout, section.about) { border-color: var(--hl); box-shadow: 0 0 0 1px var(--hl), 0 0 30px rgba(255,226,122,.22); }
+html.alive h2 strong, html.alive .about h2 { color: #1a3a6e; background: var(--hl); }
+html.alive .about h2 img { filter: none; }
+html.alive .project-title { background-image: none; }
+html.alive .card-layout:hover .project-title { color: var(--hl); }
+html.alive .project .framework-icon { box-shadow: 0 0 16px rgba(255,226,122,.7); }
+
+/* specimens */
+.project-list { counter-reset: specimen; gap: 2.4rem; padding-top: 1.6rem; }
+.project.card-layout {
+  counter-increment: specimen;
+  background: var(--paper); border: 1.5px solid var(--navy); border-radius: 4px 12px 6px 14px;
+  padding: 2.1rem 2rem 1.9rem; box-shadow: 6px 7px 0 rgba(26,58,110,.13);
+  transform: rotate(-0.5deg); transition: transform .25s, box-shadow .25s;
+}
+.project.card-layout:nth-child(even) { transform: rotate(0.45deg); }
+/* no transform on hover: the card stays put under the pointer, so its edge can't flicker */
+.project.card-layout:hover { box-shadow: 9px 11px 0 rgba(26,58,110,.13); }
+.project.card-layout::before { content: ""; position: absolute; top: -13px; left: 2.5rem; width: 96px; height: 26px; background: rgba(255,226,122,.8); transform: rotate(-3deg); }
+.project.card-layout:nth-child(even)::before { left: auto; right: 3rem; transform: rotate(2.5deg); }
+.project.card-layout::after { content: "№ " counter(specimen, decimal-leading-zero); position: absolute; top: .75rem; right: 1.1rem; font: .68rem var(--mono); letter-spacing: .08em; color: var(--ink-muted); }
+
+/* jars */
+.project .framework-icon { box-sizing: content-box; width: 34px; height: 34px; padding: 9px 7px 7px; border: 2px solid var(--navy); border-top-width: 6px; border-radius: 5px 5px 13px 13px; background: linear-gradient(var(--hl), var(--hl)) no-repeat bottom / 100% 38%, #fefefe; transition: background-size .45s, transform .25s; }
+.project.card-layout:hover .framework-icon { background-size: 100% 80%; }
+
+/* the blueprint sheet */
+section.blueprints { position: relative; overflow: hidden; margin-bottom: 4.5rem; counter-reset: fig;
+  background: var(--stripes) top / 100% 12px no-repeat, var(--stripes) bottom / 100% 12px no-repeat, linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 30px 30px, linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 30px 30px, #1a3a6e; }
+section.blueprints > * { position: relative; z-index: 1; }
+section.blueprints::before { content: ""; position: absolute; top: 90px; right: max(1rem, calc(50vw - 640px)); width: 330px; height: 455px; background: #fff; opacity: .1; transform: rotate(10deg); -webkit-mask: url(svg/icons/bulb.svg) center / contain no-repeat; mask: url(svg/icons/bulb.svg) center / contain no-repeat; }
+section.blueprints::after { content: ""; position: absolute; top: 96px; right: max(.4rem, calc(50vw - 668px)); width: 16px; height: 440px; border: solid rgba(255,255,255,.4); border-width: 1.5px 0 1.5px 0; background: linear-gradient(rgba(255,255,255,.4) 60%, transparent 0) 50% 0 / 1.5px 12px repeat-y; transform: rotate(10deg); }
+.blueprint.card-layout { counter-increment: fig; }
+.blueprint.card-layout::after { content: "FIG. " counter(fig); position: absolute; top: .8rem; right: 0; font: .68rem var(--mono); letter-spacing: .1em; color: var(--hl); }
+section.blueprints .status { display: inline-block; align-self: flex-start; margin-top: .5rem; padding: .15rem .7rem; border: 2px solid var(--hl); border-radius: 3px; font: .7rem var(--mono); text-transform: uppercase; letter-spacing: .12em; transform: rotate(-4deg); }
+
+/* the badge */
+section.about { position: relative; max-width: 700px; background: var(--paper); border: 1.5px solid var(--navy); border-radius: 16px; padding: 4rem 2.2rem 2.2rem; box-shadow: 6px 7px 0 rgba(26,58,110,.13); transform: rotate(0.5deg); margin-bottom: 4rem; }
+section.about::before { content: ""; position: absolute; top: 1.2rem; left: 50%; width: 84px; height: 16px; margin-left: -42px; border: 1.5px solid var(--navy); border-radius: 99px; background: #e9eef6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab .b-glow { animation: flicker 5s infinite; }
+  .lab .b-zap { animation: zap 5s infinite; }
+  .lab .b-bubble { animation: bubble 2.6s infinite ease-in; }
+  .lab .b-bubble:nth-of-type(2n) { animation-delay: .9s; }
+  .lab .b-bubble:nth-of-type(3n) { animation-delay: 1.7s; }
+  .lab .b-wire { stroke-dasharray: 10 9; animation: current 1s linear infinite; }
+  .lab .b-arc { animation: arc 1.2s infinite; }
+  .lab .b-arc.a2 { animation-delay: .4s; }
+  .lab .b-arc.a3 { animation-delay: .8s; }
+  .lab .b-needle { animation: needle 2.3s infinite; }
+  html.alive .lab .b-needle { animation-duration: .5s; }
+  html.alive .lab .b-glow { animation: none; }
+  html.flash #flash { animation: flash .8s; }
+  html.flash main { animation: shake .45s; }
+  @keyframes flicker { 0%, 17%, 23%, 58%, 61%, 66%, 100% { opacity: 1; } 20%, 59%, 64% { opacity: .2; } }
+  @keyframes zap { 0%, 17%, 23%, 58%, 66%, 100% { opacity: 0; } 20%, 59%, 64% { opacity: 1; } }
+  @keyframes bubble { 0% { transform: translateY(0) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-46px) scale(1.25); opacity: 0; } }
+  @keyframes current { to { stroke-dashoffset: -19; } }
+  @keyframes arc { 0%, 30% { opacity: 1; } 31%, 100% { opacity: 0; } }
+  @keyframes needle { 0%, 100% { transform: rotate(-35deg); } 20% { transform: rotate(18deg); } 35% { transform: rotate(-5deg); } 55% { transform: rotate(48deg); } 70% { transform: rotate(30deg); } }
+  @keyframes flash { 0% { opacity: 0; } 8% { opacity: .95; } 20% { opacity: .15; } 30% { opacity: .8; } 100% { opacity: 0; } }
+  @keyframes shake { 20% { transform: translate(-5px, 2px); } 40% { transform: translate(5px, -2px); } 60% { transform: translate(-3px, 1px); } 80% { transform: translate(2px, 0); } }
+}
+@media (prefers-reduced-motion: reduce) { .lab .b-zap, .lab .b-arc.a2 { opacity: 1; } }
+
+@media (max-width: 900px) {
+  header:has(.lab) { grid-template-columns: 1fr; }
+  header:has(.lab) > .lab { grid-column: 1; grid-row: auto; zoom: .72; margin-top: 1.5rem; }
+  header > * { min-width: 0; }
+}
+@media (max-width: 700px) {
+  .project.card-layout { padding: 1.9rem 1.2rem 1.5rem; }
+  section.about { padding: 3.6rem 1.3rem 1.5rem; }
+  section.blueprints::before, section.blueprints::after { opacity: .06; }
+}
+
+.project.card-layout:hover .project-header .framework-icon { transform: none; }
+.project .card-info { align-self: stretch; }
+.filler { width: 46px; height: 46px; object-fit: contain; margin-top: auto; align-self: flex-end; opacity: .22; transform: rotate(-12deg); }
+
+/* the sign */
+.sign { font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive; color: var(--ink); position: absolute; right: 0; top: 322px; text-align: right; font-size: 1.05rem; line-height: 1; transform: rotate(-7deg); }
+.sign b { display: block; font-weight: 700; white-space: nowrap; }
+.sign .b, html.alive .sign .a { display: none; }
+html.alive .sign .b { display: block; }
+.lab .sign svg { width: 34px; margin: 0 22px 2px auto; transform: scaleY(-1); }
+header { margin-bottom: 3rem; }
+.lab .sign svg path { stroke-width: 3; }
+
+@media (max-width: 700px) { .filler { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .project.card-layout:hover .project-header .framework-icon { animation: rattle .55s; }
+  html:not(.alive) #alive .arm { animation: nudge 4s infinite; }
+  @keyframes rattle { 20% { transform: rotate(-10deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
+  @keyframes nudge { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(7deg); } 96% { transform: rotate(-3deg); } }
+}
+
+/* the circle hugs its word so it stops striking through the next line */
+.circle-annotation { height: 150%; }
+
+/* asides: a half-height highlighter swipe under the words, no special font */
+.note-inline { color: var(--ink-light); padding: 0 .15em; background: linear-gradient(transparent 58%, rgba(255,226,122,.6) 58%, rgba(255,226,122,.6) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html.alive .note-inline { background-image: linear-gradient(transparent 58%, rgba(255,226,122,.26) 58%, rgba(255,226,122,.26) 92%, transparent 92%); }
+.note-inline s { text-decoration: line-through; text-decoration-thickness: 1.5px; white-space: nowrap; }
+h2 .scribble-note { display: inline-block; transform: rotate(-2deg); }
+
 @media print {
   body {
     background: white;
