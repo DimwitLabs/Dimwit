@@ -1011,6 +1011,10 @@ footer {
   font-size: 13.5px;
 }
 
+.dimwittery-setup .command + .command {
+  margin-top: 0.8rem;
+}
+
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
