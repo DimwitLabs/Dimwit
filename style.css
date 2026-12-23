@@ -1346,6 +1346,15 @@ header { margin-bottom: 3rem; }
   @keyframes nudge { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(7deg); } 96% { transform: rotate(-3deg); } }
 }
 
+/* dimwittery: one card, a chip per skill */
+.rack .project.card-layout::after { content: none; }
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .6rem; margin-top: 1.2rem; }
+.chip { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .7rem .3rem .3rem; border: 1.5px solid var(--navy) !important; border-radius: 8px; background: var(--paper); font: .8rem var(--mono); }
+.chip img { width: 26px; height: 26px; border-radius: 5px; }
+.chip:hover { background: var(--hl); color: #1a3a6e; }
+html.alive .chip { border-color: #eef3fb !important; }
+html.alive .project .chips .chip img { filter: none; outline: 1px solid #eef3fb; }
+
 /* the circle hugs its word so it stops striking through the next line */
 .circle-annotation { height: 150%; }
 
