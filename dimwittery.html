@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dimwittery | Dimwit</title>
+  <meta name="description" content="Small skills for coding agents. Review code for needless complexity, strip noisy comments, and declare how much AI helped.">
+  <meta name="keywords" content="Dimwit, Dimwittery, Claude Code, skills, plugins, coding agents, grug-grug, no-comments, ai-declare">
+  <meta name="author" content="Deepansh Khurana">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimwittery | Dimwit">
+  <meta property="og:description" content="Small skills for coding agents. Review code for needless complexity, strip noisy comments, and declare how much AI helped.">
+  <meta property="og:image" content="https://dimwit.me/svg/og-image.svg">
+  <meta property="og:url" content="https://dimwit.me/dimwittery">
+  <meta property="og:site_name" content="Dimwit">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dimwittery | Dimwit">
+  <meta name="twitter:description" content="Small skills for coding agents. Review code for needless complexity, strip noisy comments, and declare how much AI helped.">
+  <meta name="twitter:image" content="https://dimwit.me/svg/og-image.svg">
+
+  <link rel="canonical" href="https://dimwit.me/dimwittery">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="svg/dimwittery/dimwittery.svg" type="image/svg+xml">
+
+  <script>if (localStorage.alive) document.documentElement.classList.add('alive');</script>
+</head>
+<body>
+  <main class="dimwittery">
+    <p class="back-link"><a href="index.html">← Back to Dimwit</a></p>
+
+    <header class="dimwittery-header">
+      <div class="dimwittery-intro">
+        <img src="svg/dimwittery/dimwittery.svg" alt="" width="96" height="96">
+        <div>
+          <h1><span class="annotated">Dimwittery<svg class="underline-scribble" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M0 8 Q 50 2, 100 8 T 200 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span></h1>
+          <p class="tagline">Small skills for coding agents.</p>
+        </div>
+      </div>
+      <div class="dimwittery-setup">
+        <div class="command">
+              <div class="command-head"><span>Add to Claude Code first</span><button type="button" data-copy="/plugin marketplace add DimwitLabs/dimwittery" aria-label="Copy: /plugin marketplace add DimwitLabs/dimwittery">Copy</button></div>
+              <code>/plugin marketplace add DimwitLabs/dimwittery</code>
+            </div>
+      </div>
+    </header>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills"><strong>Skills</strong></h2>
+      <div class="skill-grid">
+        <article class="skill">
+          <div class="skill-example">
+            <pre><code>class GreeterFactoryProvider {
+  getFactory() {
+    return new GreeterFactory();
+  }
+}</code></pre>
+            <p>Grug see factory that make factory.</p>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title">
+              <img src="svg/dimwittery/grug-grug.svg" alt="" width="44" height="44">
+              <div>
+                <h3>grug-grug</h3>
+                <span class="skill-kind"><a href="https://github.com/DimwitLabs/grug-grug" class="project-link" target="_blank" rel="noopener" aria-label="grug-grug on GitHub">GitHub →</a></span>
+              </div>
+              <span class="tag tag-stack">v0.2.1</span>
+            </div>
+            <p>Grug sniff out complexity demon before demon get comfortable and invite friends.</p>
+            <div class="command">
+              <div class="command-head"><span>Install</span><button type="button" data-copy="/plugin install grug-grug@dimwittery" aria-label="Copy: /plugin install grug-grug@dimwittery">Copy</button></div>
+              <code>/plugin install grug-grug@dimwittery</code>
+            </div>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-example">
+            <pre><code><del>// add one to the counter</del>
+counter += 1;
+
+// API counts pages from 1
+fetchPage(index + 1);</code></pre>
+            <p>Snip. Snip. Snip.</p>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title">
+              <img src="svg/dimwittery/no-comments.svg" alt="" width="44" height="44">
+              <div>
+                <h3>no-comments</h3>
+                <span class="skill-kind"><a href="https://github.com/DimwitLabs/no-comments" class="project-link" target="_blank" rel="noopener" aria-label="no-comments on GitHub">GitHub →</a></span>
+              </div>
+              <span class="tag tag-stack">v0.1.0</span>
+            </div>
+            <p>Strips redundant, narrating, and self-explanatory comments so the code speaks for itself.</p>
+            <div class="command">
+              <div class="command-head"><span>Install</span><button type="button" data-copy="/plugin install no-comments@dimwittery" aria-label="Copy: /plugin install no-comments@dimwittery">Copy</button></div>
+              <code>/plugin install no-comments@dimwittery</code>
+            </div>
+          </div>
+        </article>
+
+        <article class="skill">
+          <div class="skill-example">
+            <pre><code># AI-DECLARATION.md
+---
+version: "0.1.2"
+level: copilot
+---</code></pre>
+            <p>Structured honesty at its finest.</p>
+          </div>
+          <div class="skill-body">
+            <div class="skill-title">
+              <img src="svg/dimwittery/ai-declare.svg" alt="" width="44" height="44">
+              <div>
+                <h3>ai-declare</h3>
+                <span class="skill-kind"><a href="https://github.com/DimwitLabs/ai-declare" class="project-link" target="_blank" rel="noopener" aria-label="ai-declare on GitHub">GitHub →</a></span>
+              </div>
+              <span class="tag tag-stack">v0.1.0</span>
+            </div>
+            <p>Drops an <code>AI-DECLARATION.md</code> in your repo to share exactly how much AI was used.</p>
+            <div class="command">
+              <div class="command-head"><span>Install</span><button type="button" data-copy="/plugin install ai-declare@dimwittery" aria-label="Copy: /plugin install ai-declare@dimwittery">Copy</button></div>
+              <code>/plugin install ai-declare@dimwittery</code>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="manifesto-footer">
+      <p class="footer-small">Free, open source, and backed by the <a href="pledge.html">Pledge</a>. The full list is on <a href="https://github.com/DimwitLabs/dimwittery" target="_blank" rel="noopener">GitHub</a>.</p>
+    </footer>
+  </main>
+
+  <script>
+    // a click anywhere on a command copies it, unless the reader is selecting the text
+    document.querySelectorAll('.command').forEach((command) => {
+      command.addEventListener('click', (event) => {
+        if (event.target.closest('button') || String(getSelection())) return;
+        command.querySelector('button').click();
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select it below';
+        }
+        setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
